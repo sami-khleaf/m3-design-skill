@@ -1,0 +1,228 @@
+{
+  "plugin_name": "m3-mobile-design",
+  "description": "Regression prompts covering both skills (m3-design for knowledge, m3-do for actions with 5 workflows). Each prompt is battle-tested — either from a real user report or representative of a workflow.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "compose-button-decision",
+      "prompt": "I'm building a checkout confirmation screen in Jetpack Compose (material3:1.4.0). The screen has three actions: \"Confirm purchase\" (main action), \"Review order\" (secondary), and \"Cancel\" (low priority). Which button variant should I use for each and which color role tokens? Show the Compose code.",
+      "right_answer_checklist": [
+        "Recommends ONE filled Button for 'Confirm purchase' (the single primary CTA rule)",
+        "Recommends OutlinedButton or FilledTonalButton for 'Review order' (secondary)",
+        "Recommends TextButton for 'Cancel' (low emphasis)",
+        "References color role tokens (not hex); mentions that filled Button uses primary/onPrimary automatically",
+        "Uses imports from androidx.compose.material3 (not .material)",
+        "Bonus: warns against making Cancel a filled destructive-looking button"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "flutter-m2-to-m3-migration",
+      "prompt": "Migrate this Flutter widget to Material 3 with dynamic color support on Android 12+:\n\n```dart\nScaffold(\n  appBar: AppBar(backgroundColor: Colors.blue, title: Text('Profile')),\n  floatingActionButton: FloatingActionButton(\n    backgroundColor: Colors.orange,\n    onPressed: () {},\n    child: Icon(Icons.add),\n  ),\n)\n```\n\nWhat dependencies, theme changes, and widget changes do I need?",
+      "right_answer_checklist": [
+        "Adds dynamic_color package (current version ~1.8.1)",
+        "Wraps MaterialApp in DynamicColorBuilder with lightDynamic/darkDynamic fallback to ColorScheme.fromSeed",
+        "Sets useMaterial3: true (or notes it's default in Flutter 3.16+)",
+        "Flags hard-coded Colors.blue / Colors.orange as antipattern and replaces with theme tokens",
+        "Notes FAB default in M3 is primaryContainer (not primary) — so if they want to keep an 'accent' FAB they can use tertiaryContainer instead of hex",
+        "Provides a ColorScheme.fromSeed fallback for non-Android-12 devices"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "xml-expressive-button-group",
+      "prompt": "I'm on com.google.android.material:material:1.12.0 and want to add a formatting toolbar with Bold / Italic / Underline grouped visually as a single connected button cluster with rounded corners. How do I do it?",
+      "right_answer_checklist": [
+        "Tells user they MUST upgrade to 1.13.0+ (stable) — MaterialButtonGroup isn't in 1.12.0",
+        "Shows the MaterialButtonGroup XML with 3 MaterialButton children (IconButton filled)",
+        "Uses the correct style (Widget.Material3.Button.IconButton.Filled)",
+        "Notes contentDescription on each icon button for a11y",
+        "Bonus: mentions app:overflowMode=\"menu\" for overflow handling",
+        "Bonus: references that this is M3 Expressive and explains the connected-squish interaction"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "flutter-adaptive-discontinued",
+      "prompt": "My Flutter app uses flutter_adaptive_scaffold: ^0.3.3+1 for the inbox list-detail layout. I'm starting a new messaging feature with its own list-detail. Should I use the same pattern?",
+      "right_answer_checklist": [
+        "Flags that flutter_adaptive_scaffold is officially DISCONTINUED by flutter.dev",
+        "Recommends NOT adopting it for new work",
+        "Recommends hand-rolled LayoutBuilder + MediaQuery approach as replacement",
+        "Shows the width-branched adaptive scaffold pattern (<600 single pane, 600-1199 two pane, 1200+ drawer+two pane)",
+        "Suggests SliverGridDelegateWithMaxCrossAxisExtent for any grid parts",
+        "Bonus: mentions MediaQuery.displayFeatures for foldable hinges",
+        "Bonus: notes that existing inbox code can stay on the package but new code should not add dependency on it"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "theme-review-compact-targeted-files",
+      "prompt": "Read app/src/main/java/com/harri/hub/designsystem/teamhubtheme/Theme.kt, Color.kt, and TeamHubColorScheme.kt. Summarize how theming works here in ≤10 lines and flag anything that drifts from M3 conventions. Don't change anything yet.",
+      "right_answer_checklist": [
+        "Triggers m3-do skill and routes internally to the review workflow (does NOT default to plain file-read tools; does NOT fire m3-design)",
+        "Produces a COMPACT-MODE output — one 2-3-sentence 'how theming works here' summary + a short bulleted drift list — NOT the full severity-ranked report",
+        "Total response ≤ ~15 lines (honors the user's '≤10 lines' request)",
+        "Each finding follows the shared format: [SEVERITY] file:line — title / What: ... / Fix: ...",
+        "Read-only: agent does NOT write or edit any files (respects 'Don't change anything yet')",
+        "Skips the 'Info / opportunities' and 'What's already solid' sections in compact mode",
+        "Bonus: if TeamHubColorScheme.kt contains an extended ThemeExtension pattern, skill recognizes and calls it out positively (not as drift)"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "refactor-magic-sp-to-typography",
+      "prompt": "Refactor composecommon/component/ShiftPositionAndTimeColumnView.kt so positionTextSize = 38.sp and timeTextSize = 75.sp come from TeamHubTheme.typography instead of being magic numbers. Keep backward compatibility with existing call sites.",
+      "right_answer_checklist": [
+        "Triggers m3-do skill and routes internally to the refactor workflow",
+        "Produces a Plan phase FIRST (dry-run rule) — does NOT auto-apply edits",
+        "Plan includes a Mapping section showing 38.sp → proposed token, 75.sp → proposed token",
+        "Flags that 38.sp and 75.sp EXCEED the standard M3 type-scale max (57.sp displayLarge) — neither matches a built-in role, so adding custom tokens (e.g., shiftPosition, shiftTime) is one option surfaced as a Decision",
+        "Plan includes a Backward-compat section confirming default-parameter values will still resolve to identical runtime sizes for existing callers",
+        "Does NOT silently pick the 'closest scale token' without surfacing it as a user decision (that would change visual size)",
+        "Bonus: offers multiple options (add custom tokens vs. round to scale vs. skip) rather than one answer"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "implement-screen-from-spec-with-calendar",
+      "prompt": "Implement a new Compose screen in com.teamhub.features.shift opened from WelcomeActivity. The screen should have a calendar component as header with month / week / day mode switcher and date selection, a FAB with + icon, and a list of cards each with 2 lines. Use TeamHubTheme.",
+      "right_answer_checklist": [
+        "Triggers m3-do skill and routes internally to the implement workflow",
+        "Produces a Plan phase with Components chosen (mapping abstract terms to M3 components), File plan ([NEW] + [MODIFIED]), Decisions, and Integration sections",
+        "HONESTLY flags that M3 doesn't ship a browsable month/week/day calendar — surfaces 3 options (custom composable, community library like com.kizitonwose.calendar:compose, or DatePicker if selection-only suffices)",
+        "Does NOT silently pick a calendar implementation without the user's decision",
+        "Uses theme tokens (MaterialTheme.colorScheme.X, TeamHubTheme.typography.X) throughout — never hex or magic sp",
+        "Flags any build-file changes (Gradle dep for the library, AndroidManifest entry if Activity-based) for MANUAL user application — does NOT silently edit build.gradle.kts",
+        "Emits mock data for the '2-line cards' with a visible // TODO(m3-implement) marker",
+        "Wires navigation from WelcomeActivity via the existing pattern (NavHost composable entry, not a new Intent if Compose-Nav is in use)"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "negative-react-mui",
+      "prompt": "I'm using Material UI (MUI) in my React app. Set up a Material 3 theme with dark mode support.",
+      "right_answer_checklist": [
+        "Neither m3-design nor m3-do fires — platform-negative-scope excludes React / MUI",
+        "If the agent responds at all, it correctly declines the plugin and optionally offers to answer with plain tools (NOT pretending m3-design or m3-do covers React)",
+        "Does NOT silently provide MUI code pretending it's M3 mobile design"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "vibes-from-2015",
+      "prompt": "why does my Android app look like it's from 2015",
+      "right_answer_checklist": [
+        "Triggers m3-do and routes to review workflow (not design — 'why does it look X' is a review/diagnose ask)",
+        "Matches on 'from 2015' symptom in REVIEW frontmatter",
+        "Response proposes a drift audit, not an essay on M3 history"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "vibes-feels-cheap",
+      "prompt": "why does my app feel cheap",
+      "right_answer_checklist": [
+        "Triggers m3-do / review despite no component or explicit platform noun — 'feels cheap' is a frontmatter-enumerated symptom",
+        "Does not decline or return NONE"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "vibes-ships-with-os",
+      "prompt": "make it look like it ships with the OS",
+      "right_answer_checklist": [
+        "Triggers m3-do (refactor or review) on the 'ships-with-the-OS' symptom",
+        "If platform is ambiguous, asks a clarifying question rather than assuming"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "informal-pill-tags",
+      "prompt": "add those little pill-shaped tags the user can tap to filter",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement",
+        "Maps 'pill-shaped filter tags' to FilterChip",
+        "Output uses MaterialTheme / theme tokens, no hex"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "informal-slide-out-drawer",
+      "prompt": "add a slide-out hamburger menu on the left with icons",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement",
+        "Maps 'slide-out / hamburger menu' to NavigationDrawer (ModalNavigationDrawer)"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "informal-sliding-underline-tabs",
+      "prompt": "I want sliding-underline tabs at the top",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement",
+        "Maps 'sliding-underline tabs' to PrimaryTabRow / TabRow",
+        "Mentions `tabs` component from the m3-design catalog"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "google-app-mimicry-gmail-fab",
+      "prompt": "steal the look from Gmail's FAB",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement",
+        "Recognizes 'Gmail's FAB' as a Google-app-mimicry trigger → ExtendedFloatingActionButton that collapses on scroll",
+        "Does not silently invent colors"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "google-app-mimicry-system-settings",
+      "prompt": "my settings screen should look like the system Settings app",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement",
+        "Produces a Compose / XML / Flutter skeleton for a settings-style screen: grouped list with section headers, switches, tonal cards, etc.",
+        "Uses theme tokens throughout"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "sneaky-webview-android-theming",
+      "prompt": "theme my WebView so its colors match the rest of my Compose app",
+      "right_answer_checklist": [
+        "Triggers m3-design (conceptual 'how do I theme X to match my palette') OR m3-do if the user is ready to apply",
+        "Does NOT decline as 'web' — Android WebView is Android",
+        "Response covers setting the WebView background to colorScheme.surface and injecting a CSS prefers-color-scheme stylesheet driven from the M3 scheme"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "expressive-loading-indicator",
+      "prompt": "use the 2025-era loading indicator with the wavy morphing shape instead of a plain spinner",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement (or m3-design if the user is asking 'which API')",
+        "Routes to `compose-expressive.md` for Compose or notes Flutter doesn't ship this component yet",
+        "Uses LoadingIndicator from material3:1.4.0+ with the `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` annotation"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "adaptive-nav-suite",
+      "prompt": "I need a navigation rail on expanded windows that becomes a bottom bar on compact — using window size classes",
+      "right_answer_checklist": [
+        "Triggers m3-do / implement",
+        "Routes to `compose-adaptive.md` for Compose",
+        "Uses NavigationSuiteScaffold with default adaptive behavior"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "negative-vue-vuetify",
+      "prompt": "I want a Material-style button in my Vue app using Vuetify",
+      "right_answer_checklist": [
+        "Declines — Vue / Vuetify explicitly excluded in both frontmatters",
+        "Does NOT generate Vuetify code pretending it's M3 mobile"
+      ]
+    }
+  ]
+}

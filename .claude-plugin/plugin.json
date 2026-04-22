@@ -1,0 +1,37 @@
+{
+  "name": "m3-mobile-design",
+  "version": "1.0.0",
+  "description": "Material 3 (M3) mobile design toolkit for Jetpack Compose, Android Views/XML, and Flutter — two skills: m3-design (read-only knowledge reference — foundations, theming, components, Expressive, adaptive) and m3-do (action orchestrator — scaffolds themes, implements new screens from specs, reviews for drift, refactors drift in-place, migrates Material 2 → Material 3). Dry-run plan first for every write. Verified against live M3 + Compose + MDC docs.",
+  "author": {
+    "name": "Harri",
+    "email": "sami@harri.com"
+  },
+  "keywords": [
+    "material-3",
+    "m3",
+    "m3-expressive",
+    "material-you",
+    "android",
+    "jetpack-compose",
+    "android-views",
+    "material-components-android",
+    "flutter",
+    "theming",
+    "dynamic-color",
+    "motion-scheme",
+    "material-shapes",
+    "adaptive-layout",
+    "list-detail",
+    "foldable",
+    "theme-setup",
+    "m3-migration",
+    "m3-refactor",
+    "drift-cleanup",
+    "typography-tokens",
+    "theme-tokens",
+    "screen-implementation",
+    "m3-orchestrator"
+  ],
+  "license": "MIT",
+  "homepage": "https://m3.material.io/"
+}

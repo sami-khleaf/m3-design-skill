@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Claude Code local session state (per-checkout, not committed)
+.claude/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python (in case skill tooling runs locally)
+__pycache__/
+*.pyc
+
+# Node (in case any tooling lands here)
+node_modules/
+
+# Local eval workspace / test artifacts
+/workspace/
+/m3-mobile-design-workspace/
