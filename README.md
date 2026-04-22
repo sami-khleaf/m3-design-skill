@@ -60,6 +60,25 @@ git clone https://github.com/sami-khleaf/m3-design-skill.git ~/.claude/plugins/m
 
 Then enable via `/plugin` in Claude Code. Both skills auto-discover.
 
+### Updating or pinning to a specific release
+
+**Update to the latest `main`:**
+
+```bash
+cd ~/.claude/plugins/m3-mobile-design
+git pull
+```
+
+**Pin to a specific release** (recommended for stable environments — avoids surprise changes if `main` moves):
+
+```bash
+git clone --branch v1.0.0 --depth 1 \
+  https://github.com/sami-khleaf/m3-design-skill.git \
+  ~/.claude/plugins/m3-mobile-design
+```
+
+See [Releases](https://github.com/sami-khleaf/m3-design-skill/releases) for the version history; [`CHANGELOG.md`](CHANGELOG.md) describes what's in each.
+
 ### Single-skill install (reference-only)
 
 If you only want the read-only reference:
