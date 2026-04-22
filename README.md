@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" alt="M3 Design Skill — Agentic UI/UX Design with M3 Method: Mindset, Method, Mastery" width="100%">
+</p>
+
 <h1 align="center">m3-mobile-design</h1>
 
 <p align="center">
